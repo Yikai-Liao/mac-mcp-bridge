@@ -1,0 +1,69 @@
+#!/bin/zsh
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+REPO_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+LOG_DIR="${MAC_MCP_LOG_DIR:-$HOME/Library/Logs/mac-mcp}"
+LABEL_PREFIX="${MAC_MCP_LABEL_PREFIX:-local.mac-mcp}"
+UID_NUM="$(id -u)"
+
+cmd="${1:-help}"
+shift || true
+
+case "$cmd" in
+  setup)
+    exec "$REPO_DIR/scripts/setup.sh" "$@"
+    ;;
+  doctor)
+    exec "$REPO_DIR/scripts/doctor.sh" "$@"
+    ;;
+  uninstall)
+    exec "$REPO_DIR/scripts/uninstall.sh" "$@"
+    ;;
+  status)
+    for lbl in "$LABEL_PREFIX" "${LABEL_PREFIX}-tunnel"; do
+      if launchctl print "gui/$UID_NUM/$lbl" >/dev/null 2>&1; then
+        echo "=== $lbl ==="
+        launchctl print "gui/$UID_NUM/$lbl" 2>&1 | grep -E "state =|pid =|runs =|last exit"
+      fi
+    done
+    ;;
+  restart)
+    for lbl in "$LABEL_PREFIX" "${LABEL_PREFIX}-tunnel"; do
+      if launchctl print "gui/$UID_NUM/$lbl" >/dev/null 2>&1; then
+        launchctl kickstart -k "gui/$UID_NUM/$lbl"
+        echo "Restarted $lbl"
+      fi
+    done
+    ;;
+  logs)
+    lines="${1:-50}"
+    echo "=== mac-mcp.stderr.log ==="
+    tail -n "$lines" "$LOG_DIR/mac-mcp.stderr.log" 2>/dev/null || echo "(no mcp log yet)"
+    if [[ -f "$LOG_DIR/mac-mcp-tunnel.stderr.log" ]]; then
+      echo "=== mac-mcp-tunnel.stderr.log ==="
+      tail -n "$lines" "$LOG_DIR/mac-mcp-tunnel.stderr.log"
+    fi
+    ;;
+  rotate-token)
+    exec "$REPO_DIR/scripts/setup.sh" --rotate-token "$@"
+    ;;
+  test)
+    (cd "$REPO_DIR" && exec npm test)
+    ;;
+  *)
+    cat <<'EOF'
+mac-mcp — Manage local & Cloudflare-tunneled macOS MCP services
+
+Commands:
+  setup [flags]        Install deps, generate secure config, and bootstrap LaunchAgents
+  doctor               Run end-to-end health, auth, and MCP JSON-RPC verification
+  status               Show launchd service status
+  restart              Restart running LaunchAgent(s)
+  logs [N]             Tail the last N lines of MCP and tunnel logs (default 50)
+  rotate-token [flags] Rotate MCP_PROXY_AUTH_TOKEN and restart
+  test                 Run unit tests for the stdio shim
+  uninstall [--purge]  Stop and remove LaunchAgents (and optionally purge configs/logs)
+EOF
+    ;;
+esac

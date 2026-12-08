@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>__TUNNEL_LABEL__</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>__CLOUDFLARED_BIN__</string>
+        <string>tunnel</string>
+        <string>--no-autoupdate</string>
+        <string>--protocol</string>
+        <string>__TUNNEL_PROTOCOL__</string>
+        <string>--loglevel</string>
+        <string>__TUNNEL_LOGLEVEL__</string>
+        <string>run</string>
+        <string>--token-file</string>
+        <string>__TUNNEL_TOKEN_FILE__</string>
+    </array>
+    <key>LimitLoadToSessionType</key>
+    <string>Aqua</string>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ThrottleInterval</key>
+    <integer>10</integer>
+    <key>StandardOutPath</key>
+    <string>__LOG_DIR__/mac-mcp-tunnel.stdout.log</string>
+    <key>StandardErrorPath</key>
+    <string>__LOG_DIR__/mac-mcp-tunnel.stderr.log</string>
+</dict>
+</plist>

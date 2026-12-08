@@ -1,0 +1,43 @@
+{
+  "mcpServers": {
+    "fs": {
+      "command": "__NODE_BIN__",
+      "args": [
+        "__REPO_DIR__/src/filter-stdio.mjs",
+        "__NODE_BIN__",
+        "__REPO_DIR__/node_modules/@modelcontextprotocol/server-filesystem/dist/index.js",
+        "__ROOT_DIR__"
+      ],
+      "env": {
+        "MCP_SHIM_MODE": "fs",
+        "MCP_ALLOWED_TOOLS": "read_text_file,write_file,append_file,edit_file",
+        "MCP_FS_MAX_CHARS": "24000",
+        "MCP_HARD_MAX_CHARS": "48000"
+      }
+    },
+    "shell": {
+      "command": "__NODE_BIN__",
+      "args": [
+        "__REPO_DIR__/src/filter-stdio.mjs",
+        "__NODE_BIN__",
+        "__REPO_DIR__/node_modules/@mako10k/mcp-shell-server/dist/index.js"
+      ],
+      "env": {
+        "MCP_SHIM_MODE": "shell",
+        "MCP_ALLOWED_TOOLS": "shell_execute,process_get_execution,read_execution_output",
+        "MCP_SHELL_DEFAULT_WORKDIR": "__ROOT_DIR__",
+        "MCP_SHELL_ALLOWED_WORKDIRS": "__ROOT_DIR__",
+        "MCP_SHELL_INLINE_MAX_CHARS": "16000",
+        "MCP_SHELL_MAX_RESPONSE_CHARS": "36000",
+        "MCP_SHELL_MAX_FG_SECONDS": "45",
+        "MCP_SHELL_READ_DEFAULT_SIZE": "24000",
+        "MCP_SHELL_READ_MAX_SIZE": "48000",
+        "MCP_SHELL_SECURITY_MODE": "permissive",
+        "MCP_SHELL_ENHANCED_MODE": "false",
+        "MCP_SHELL_LLM_EVALUATION": "false",
+        "MCP_SHELL_BASIC_SAFE_CLASSIFICATION": "false",
+        "MCP_DISABLED_TOOLS": "shell_set_default_workdir,list_execution_outputs,delete_execution_outputs,get_cleanup_suggestions,perform_auto_cleanup,terminal_operate,terminal_list,terminal_get_info,terminal_close,command_history_query"
+      }
+    }
+  }
+}

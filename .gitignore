@@ -1,0 +1,17 @@
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Never commit secrets, tokens, or generated local runtime files
+.env
+.env.*
+*.env
+!templates/config.env.example
+*.token
+.cloudflared-token
+servers.json
+*.log
+logs/
+tmp/

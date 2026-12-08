@@ -1,0 +1,18 @@
+{
+  "name": "mac-mcp-bridge",
+  "version": "1.0.0",
+  "description": "Expose minimal, hardened macOS filesystem and shell MCP servers over Streamable HTTP (local or Cloudflare Tunnel + Zero Trust MCP Portal).",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "postinstall": "node scripts/patch-shell.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@mako10k/mcp-shell-server": "2.8.1",
+    "@modelcontextprotocol/server-filesystem": "2.4.2"
+  }
+}
